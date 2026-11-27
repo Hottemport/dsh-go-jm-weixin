@@ -1,0 +1,74 @@
+{
+  "name": "dsh-go-jm-weixin",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "minApp": "1.0.3",
+    "title": {
+      "zh": "微信 JM",
+      "en": "WeChat JM"
+    },
+    "icon": "bot",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "open",
+          "label": {
+            "zh": "JM",
+            "en": "JM"
+          },
+          "icon": "bot",
+          "effect": {
+            "type": "open",
+            "page": "panel:jm"
+          }
+        }
+      ],
+      "panels": [
+        {
+          "id": "jm",
+          "title": {
+            "zh": "微信 JM",
+            "en": "WeChat JM"
+          },
+          "icon": "bot",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "description": "在微信里发 jm <id>，自动下载漫画并合并 PDF 到手机共享目录；插件原生面板可看状态和启停。",
+  "license": "MIT",
+  "files": [
+    "lib",
+    "bot",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-go",
+    "dsh-go-plugin",
+    "wechat",
+    "jmcomic",
+    "pdf"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HCC0707/dsh-go-jm-weixin.git"
+  },
+  "homepage": "https://github.com/HCC0707/dsh-go-jm-weixin"
+}

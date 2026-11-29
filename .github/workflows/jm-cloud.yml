@@ -1,0 +1,35 @@
+name: 云端下载 JM
+
+on:
+  workflow_dispatch:
+    inputs:
+      album_id:
+        description: 本子 id
+        required: true
+        type: string
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install --quiet jmcomic Pillow pycryptodome segno
+
+      - name: 下载图片（API 直连）
+        run: python bot/jm_api_fetch.py --id "${{ inputs.album_id }}" --root out
+
+      - name: 合并 PDF
+        run: python bot/merge_pdf.py --id "${{ inputs.album_id }}" --root out
+
+      - name: 上传 PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: JM_${{ inputs.album_id }}
+          path: out/**/*.pdf
+          if-no-files-found: error

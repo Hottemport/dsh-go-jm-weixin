@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-jm-weixin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -9,7 +9,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+    "dsh": "*"
   },
   "dshGo": {
     "v": 1,
